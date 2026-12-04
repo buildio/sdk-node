@@ -4,6 +4,7 @@ api/addonAttachmentsApi.ts
 api/addonServicesApi.ts
 api/addonsApi.ts
 api/apis.ts
+api/appsApi.ts
 api/buildpacksApi.ts
 api/collaboratorsApi.ts
 api/defaultApi.ts
@@ -12,6 +13,7 @@ api/formationApi.ts
 api/pipelinePromotionsApi.ts
 api/pipelinesApi.ts
 git_push.sh
+model/addPipelineAppRequest.ts
 model/addon.ts
 model/addonApp.ts
 model/addonAttachment.ts
@@ -41,6 +43,7 @@ model/buildpackInstallationBuildpack.ts
 model/collaborator.ts
 model/collaboratorApp.ts
 model/collaboratorUser.ts
+model/connectAppGithubRequest.ts
 model/createAddonAttachmentRequest.ts
 model/createAddonRequest.ts
 model/createAppRequest.ts
@@ -50,6 +53,7 @@ model/createNamespaceRequest.ts
 model/createPipelinePromotionRequest.ts
 model/createPipelinePromotionRequestSource.ts
 model/createPipelinePromotionRequestTargetsInner.ts
+model/createPipelineRequest.ts
 model/deployment.ts
 model/deploymentBuild.ts
 model/domain.ts
@@ -61,6 +65,7 @@ model/dynoExecResponse.ts
 model/dynoRunRequest.ts
 model/dynoRunResponse.ts
 model/dynoRunTicketResponse.ts
+model/enableAppGithubAutoDeployRequest.ts
 model/errorResponse.ts
 model/execOutput.ts
 model/formationBatchUpdateRequest.ts

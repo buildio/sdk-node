@@ -4,6 +4,8 @@ export * from './addonServicesApi';
 import { AddonServicesApi } from './addonServicesApi';
 export * from './addonsApi';
 import { AddonsApi } from './addonsApi';
+export * from './appsApi';
+import { AppsApi } from './appsApi';
 export * from './buildpacksApi';
 import { BuildpacksApi } from './buildpacksApi';
 export * from './collaboratorsApi';
@@ -29,4 +31,4 @@ export class HttpError extends Error {
 
 export { RequestFile } from '../model/models';
 
-export const APIS = [AddonAttachmentsApi, AddonServicesApi, AddonsApi, BuildpacksApi, CollaboratorsApi, DefaultApi, DomainsApi, FormationApi, PipelinePromotionsApi, PipelinesApi];
+export const APIS = [AddonAttachmentsApi, AddonServicesApi, AddonsApi, AppsApi, BuildpacksApi, CollaboratorsApi, DefaultApi, DomainsApi, FormationApi, PipelinePromotionsApi, PipelinesApi];

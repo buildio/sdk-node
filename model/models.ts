@@ -1,5 +1,6 @@
 import localVarRequest from 'request';
 
+export * from './addPipelineAppRequest';
 export * from './addon';
 export * from './addonApp';
 export * from './addonAttachment';
@@ -29,6 +30,7 @@ export * from './buildpackInstallationBuildpack';
 export * from './collaborator';
 export * from './collaboratorApp';
 export * from './collaboratorUser';
+export * from './connectAppGithubRequest';
 export * from './createAddonAttachmentRequest';
 export * from './createAddonRequest';
 export * from './createAppRequest';
@@ -38,6 +40,7 @@ export * from './createNamespaceRequest';
 export * from './createPipelinePromotionRequest';
 export * from './createPipelinePromotionRequestSource';
 export * from './createPipelinePromotionRequestTargetsInner';
+export * from './createPipelineRequest';
 export * from './deployment';
 export * from './deploymentBuild';
 export * from './domain';
@@ -49,6 +52,7 @@ export * from './dynoExecResponse';
 export * from './dynoRunRequest';
 export * from './dynoRunResponse';
 export * from './dynoRunTicketResponse';
+export * from './enableAppGithubAutoDeployRequest';
 export * from './errorResponse';
 export * from './execOutput';
 export * from './formationBatchUpdateRequest';
@@ -98,6 +102,7 @@ export interface RequestDetailedFile {
 export type RequestFile = string | Buffer | fs.ReadStream | RequestDetailedFile;
 
 
+import { AddPipelineAppRequest } from './addPipelineAppRequest';
 import { Addon } from './addon';
 import { AddonApp } from './addonApp';
 import { AddonAttachment } from './addonAttachment';
@@ -127,6 +132,7 @@ import { BuildpackInstallationBuildpack } from './buildpackInstallationBuildpack
 import { Collaborator } from './collaborator';
 import { CollaboratorApp } from './collaboratorApp';
 import { CollaboratorUser } from './collaboratorUser';
+import { ConnectAppGithubRequest } from './connectAppGithubRequest';
 import { CreateAddonAttachmentRequest } from './createAddonAttachmentRequest';
 import { CreateAddonRequest } from './createAddonRequest';
 import { CreateAppRequest } from './createAppRequest';
@@ -136,6 +142,7 @@ import { CreateNamespaceRequest } from './createNamespaceRequest';
 import { CreatePipelinePromotionRequest } from './createPipelinePromotionRequest';
 import { CreatePipelinePromotionRequestSource } from './createPipelinePromotionRequestSource';
 import { CreatePipelinePromotionRequestTargetsInner } from './createPipelinePromotionRequestTargetsInner';
+import { CreatePipelineRequest } from './createPipelineRequest';
 import { Deployment } from './deployment';
 import { DeploymentBuild } from './deploymentBuild';
 import { Domain } from './domain';
@@ -147,6 +154,7 @@ import { DynoExecResponse } from './dynoExecResponse';
 import { DynoRunRequest } from './dynoRunRequest';
 import { DynoRunResponse } from './dynoRunResponse';
 import { DynoRunTicketResponse } from './dynoRunTicketResponse';
+import { EnableAppGithubAutoDeployRequest } from './enableAppGithubAutoDeployRequest';
 import { ErrorResponse } from './errorResponse';
 import { ExecOutput } from './execOutput';
 import { FormationBatchUpdateRequest } from './formationBatchUpdateRequest';
@@ -196,6 +204,7 @@ let primitives = [
                  ];
 
 let enumsMap: {[index: string]: any} = {
+        "AddPipelineAppRequest.StageEnum": AddPipelineAppRequest.StageEnum,
         "Addon.StateEnum": Addon.StateEnum,
         "AddonAttachment.StateEnum": AddonAttachment.StateEnum,
         "AddonInfoAttachment.StateEnum": AddonInfoAttachment.StateEnum,
@@ -211,6 +220,7 @@ let enumsMap: {[index: string]: any} = {
 }
 
 let typeMap: {[index: string]: any} = {
+    "AddPipelineAppRequest": AddPipelineAppRequest,
     "Addon": Addon,
     "AddonApp": AddonApp,
     "AddonAttachment": AddonAttachment,
@@ -240,6 +250,7 @@ let typeMap: {[index: string]: any} = {
     "Collaborator": Collaborator,
     "CollaboratorApp": CollaboratorApp,
     "CollaboratorUser": CollaboratorUser,
+    "ConnectAppGithubRequest": ConnectAppGithubRequest,
     "CreateAddonAttachmentRequest": CreateAddonAttachmentRequest,
     "CreateAddonRequest": CreateAddonRequest,
     "CreateAppRequest": CreateAppRequest,
@@ -249,6 +260,7 @@ let typeMap: {[index: string]: any} = {
     "CreatePipelinePromotionRequest": CreatePipelinePromotionRequest,
     "CreatePipelinePromotionRequestSource": CreatePipelinePromotionRequestSource,
     "CreatePipelinePromotionRequestTargetsInner": CreatePipelinePromotionRequestTargetsInner,
+    "CreatePipelineRequest": CreatePipelineRequest,
     "Deployment": Deployment,
     "DeploymentBuild": DeploymentBuild,
     "Domain": Domain,
@@ -260,6 +272,7 @@ let typeMap: {[index: string]: any} = {
     "DynoRunRequest": DynoRunRequest,
     "DynoRunResponse": DynoRunResponse,
     "DynoRunTicketResponse": DynoRunTicketResponse,
+    "EnableAppGithubAutoDeployRequest": EnableAppGithubAutoDeployRequest,
     "ErrorResponse": ErrorResponse,
     "ExecOutput": ExecOutput,
     "FormationBatchUpdateRequest": FormationBatchUpdateRequest,
