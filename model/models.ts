@@ -83,6 +83,7 @@ export * from './promotionTargetPromotion';
 export * from './team';
 export * from './transferAddonBillingRequest';
 export * from './transferAddonBillingRequestBillingEntity';
+export * from './updateAddonRequest';
 export * from './updateAppRequest';
 export * from './updateBuildpacksRequest';
 export * from './updateBuildpacksRequestUpdatesInner';
@@ -185,6 +186,7 @@ import { PromotionTargetPromotion } from './promotionTargetPromotion';
 import { Team } from './team';
 import { TransferAddonBillingRequest } from './transferAddonBillingRequest';
 import { TransferAddonBillingRequestBillingEntity } from './transferAddonBillingRequestBillingEntity';
+import { UpdateAddonRequest } from './updateAddonRequest';
 import { UpdateAppRequest } from './updateAppRequest';
 import { UpdateBuildpacksRequest } from './updateBuildpacksRequest';
 import { UpdateBuildpacksRequestUpdatesInner } from './updateBuildpacksRequestUpdatesInner';
@@ -303,6 +305,7 @@ let typeMap: {[index: string]: any} = {
     "Team": Team,
     "TransferAddonBillingRequest": TransferAddonBillingRequest,
     "TransferAddonBillingRequestBillingEntity": TransferAddonBillingRequestBillingEntity,
+    "UpdateAddonRequest": UpdateAddonRequest,
     "UpdateAppRequest": UpdateAppRequest,
     "UpdateBuildpacksRequest": UpdateBuildpacksRequest,
     "UpdateBuildpacksRequestUpdatesInner": UpdateBuildpacksRequestUpdatesInner,

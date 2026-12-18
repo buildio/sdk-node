@@ -20,6 +20,7 @@ import { AddonWithAttachments } from '../model/addonWithAttachments';
 import { CreateAddonRequest } from '../model/createAddonRequest';
 import { ErrorResponse } from '../model/errorResponse';
 import { TransferAddonBillingRequest } from '../model/transferAddonBillingRequest';
+import { UpdateAddonRequest } from '../model/updateAddonRequest';
 
 import { ObjectSerializer, Authentication, VoidAuth, Interceptor } from '../model/models';
 import { HttpBasicAuth, HttpBearerAuth, ApiKeyAuth, OAuth } from '../model/models';
@@ -642,6 +643,95 @@ export class AddonsApi {
                     } else {
                         if (response.statusCode && response.statusCode >= 200 && response.statusCode <= 299) {
                             body = ObjectSerializer.deserialize(body, "AddonWithAttachments");
+                            resolve({ response: response, body: body });
+                        } else {
+                            reject(new HttpError(response, body, response.statusCode));
+                        }
+                    }
+                });
+            });
+        });
+    }
+    /**
+     * Change the plan of a provisioned addon in place. The addon ID, attachments and config vars stay; it is never deprovisioned.
+     * @summary change addon plan
+     * @param appIdOrName App ID or name
+     * @param addonIdOrName Addon ID or name
+     * @param updateAddonRequest 
+     */
+    public async updateAddon (appIdOrName: string, addonIdOrName: string, updateAddonRequest: UpdateAddonRequest, options: {headers: {[name: string]: string}} = {headers: {}}) : Promise<{ response: http.IncomingMessage; body: Addon;  }> {
+        const localVarPath = this.basePath + '/api/v1/apps/{app_id_or_name}/addons/{addon_id_or_name}'
+            .replace('{' + 'app_id_or_name' + '}', encodeURIComponent(String(appIdOrName)))
+            .replace('{' + 'addon_id_or_name' + '}', encodeURIComponent(String(addonIdOrName)));
+        let localVarQueryParameters: any = {};
+        let localVarHeaderParams: any = (<any>Object).assign({}, this._defaultHeaders);
+        const produces = ['application/json'];
+        // give precedence to 'application/json'
+        if (produces.indexOf('application/json') >= 0) {
+            localVarHeaderParams.Accept = 'application/json';
+        } else {
+            localVarHeaderParams.Accept = produces.join(',');
+        }
+        let localVarFormParams: any = {};
+
+        // verify required parameter 'appIdOrName' is not null or undefined
+        if (appIdOrName === null || appIdOrName === undefined) {
+            throw new Error('Required parameter appIdOrName was null or undefined when calling updateAddon.');
+        }
+
+        // verify required parameter 'addonIdOrName' is not null or undefined
+        if (addonIdOrName === null || addonIdOrName === undefined) {
+            throw new Error('Required parameter addonIdOrName was null or undefined when calling updateAddon.');
+        }
+
+        // verify required parameter 'updateAddonRequest' is not null or undefined
+        if (updateAddonRequest === null || updateAddonRequest === undefined) {
+            throw new Error('Required parameter updateAddonRequest was null or undefined when calling updateAddon.');
+        }
+
+        (<any>Object).assign(localVarHeaderParams, options.headers);
+
+        let localVarUseFormData = false;
+
+        let localVarRequestOptions: localVarRequest.Options = {
+            method: 'PATCH',
+            qs: localVarQueryParameters,
+            headers: localVarHeaderParams,
+            uri: localVarPath,
+            useQuerystring: this._useQuerystring,
+            json: true,
+            body: ObjectSerializer.serialize(updateAddonRequest, "UpdateAddonRequest")
+        };
+
+        let authenticationPromise = Promise.resolve();
+        if (this.authentications.bearer.accessToken) {
+            authenticationPromise = authenticationPromise.then(() => this.authentications.bearer.applyToRequest(localVarRequestOptions));
+        }
+        if (this.authentications.oauth2.accessToken) {
+            authenticationPromise = authenticationPromise.then(() => this.authentications.oauth2.applyToRequest(localVarRequestOptions));
+        }
+        authenticationPromise = authenticationPromise.then(() => this.authentications.default.applyToRequest(localVarRequestOptions));
+
+        let interceptorPromise = authenticationPromise;
+        for (const interceptor of this.interceptors) {
+            interceptorPromise = interceptorPromise.then(() => interceptor(localVarRequestOptions));
+        }
+
+        return interceptorPromise.then(() => {
+            if (Object.keys(localVarFormParams).length) {
+                if (localVarUseFormData) {
+                    (<any>localVarRequestOptions).formData = localVarFormParams;
+                } else {
+                    localVarRequestOptions.form = localVarFormParams;
+                }
+            }
+            return new Promise<{ response: http.IncomingMessage; body: Addon;  }>((resolve, reject) => {
+                localVarRequest(localVarRequestOptions, (error, response, body) => {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        if (response.statusCode && response.statusCode >= 200 && response.statusCode <= 299) {
+                            body = ObjectSerializer.deserialize(body, "Addon");
                             resolve({ response: response, body: body });
                         } else {
                             reject(new HttpError(response, body, response.statusCode));
